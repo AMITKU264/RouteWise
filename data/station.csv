@@ -1,0 +1,9 @@
+id,name,city,type
+1,Varanasi Junction,Varanasi,train
+2,Varanasi Bus Stand,Varanasi,bus
+3,Tatanagar Junction,Jamshedpur,train
+4,Bhubaneswar,Bhubaneswar,train
+5,Ranchi Junction,Ranchi,train
+6,Ranchi Bus Stand,Ranchi,bus
+7,Kharagpur Junction,Kharagpur,train
+8,Howrah Junction,Kolkata,train
