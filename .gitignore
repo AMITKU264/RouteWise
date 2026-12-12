@@ -5,3 +5,4 @@ html_tutorial
 javascript-practice
 __pycache__
 *.code-workspace
+*.db
