@@ -1,5 +1,4 @@
 id,from_id,to_id,mode,name,departure,arrival,cost
-id,from_id,to_id,mode,name,departure,arrival,cost
 1,2,3,bus,Varanasi-Tatanagar Bus,20:00,08:00+1,900
 2,3,4,train,18478 Kalinga Utkal Exp,17:55,01:35+1,290
 3,3,4,train,12802 Purushottam Exp,20:05,03:20+1,290

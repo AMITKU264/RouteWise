@@ -6,3 +6,6 @@ javascript-practice
 __pycache__
 *.code-workspace
 *.db
+python lab0/
+routewise-backend/pythonpractice/
+python/
