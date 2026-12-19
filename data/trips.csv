@@ -5,3 +5,6 @@ id,from_id,to_id,mode,name,departure,arrival,cost
 4,3,4,train,22824 Tejas Rajdhani,10:40,17:00,1580
 5,4,3,train,22823 Tejas Rajdhani,09:30,15:45,1580
 6,4,3,train,18477 Utkal Express,22:00,05:27+1,290
+7,1,3,train,12876 Neelachal Exp,21:50,08:57+1,
+8,2,9,bus,(your bus name),HH:MM,HH:MM+1,fare
+9,2,9,bus,(your second bus),HH:MM,HH:MM+1,fare
