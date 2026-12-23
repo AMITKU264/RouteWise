@@ -25,7 +25,7 @@ function readCsv(fileName) {
 
 const stations = readCsv("stations.csv");
 const trips = readCsv("trips.csv");
-
+const transfers = readCsv("transfers.csv");
 
 const insertStation = db.prepare(
   "INSERT INTO stations (id, name, city, type) VALUES (?, ?, ?, ?)"
@@ -33,13 +33,17 @@ const insertStation = db.prepare(
 const insertTrip = db.prepare(
   "INSERT INTO trips (id, from_id, to_id, mode, name, departure, arrival, cost) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
 );
+const insertTransfer = db.prepare(
+  "INSERT INTO transfers (id, from_id, to_id, minutes, cost) VALUES (?, ?, ?, ?, ?)"
+);
 
 const seed = db.transaction(() => {
-  db.exec("DELETE FROM trips; DELETE FROM stations;");
+  db.exec("DELETE FROM transfers; DELETE FROM trips; DELETE FROM stations;");
 
   for (const s of stations) {
     insertStation.run(Number(s.id), s.name, s.city, s.type);
   }
+
   for (const t of trips) {
     insertTrip.run(
       Number(t.id),
@@ -52,10 +56,23 @@ const seed = db.transaction(() => {
       Number(t.cost)
     );
   }
+
+  for (const tr of transfers) {
+    insertTransfer.run(
+      Number(tr.id),
+      Number(tr.from_id),
+      Number(tr.to_id),
+      Number(tr.minutes),
+      Number(tr.cost)
+    );
+  }
 });
 
 seed();
 
-const stationCount = db.prepare("SELECT COUNT(*) AS n FROM stations").get().n;
-const tripCount = db.prepare("SELECT COUNT(*) AS n FROM trips").get().n;
-console.log(`Seeded ${stationCount} stations and ${tripCount} trips`);
+const count = (table) =>
+  db.prepare(`SELECT COUNT(*) AS n FROM ${table}`).get().n;
+
+console.log(
+  `Seeded ${count("stations")} stations, ${count("trips")} trips and ${count("transfers")} transfers`
+);

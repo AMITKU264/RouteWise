@@ -16,3 +16,12 @@ CREATE TABLE IF NOT EXISTS trips (
   FOREIGN KEY (from_id) REFERENCES stations(id),
   FOREIGN KEY (to_id) REFERENCES stations(id)
 );
+CREATE TABLE IF NOT EXISTS transfers (
+  id INTEGER PRIMARY KEY,
+  from_id INTEGER NOT NULL,
+  to_id INTEGER NOT NULL,
+  minutes INTEGER NOT NULL,
+  cost INTEGER NOT NULL,
+  FOREIGN KEY (from_id) REFERENCES stations(id),
+  FOREIGN KEY (to_id) REFERENCES stations(id)
+);
